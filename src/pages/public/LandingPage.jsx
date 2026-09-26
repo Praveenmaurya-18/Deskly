@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Search, Wrench, LifeBuoy, ArrowUpRight } from 'lucide-react'
+import { supabase } from '../../lib/supabaseClient'
 import { Button, Card, Input, Textarea } from '../../components/ui'
 import ThemeToggle from '../../components/ThemeToggle'
 
@@ -51,9 +52,23 @@ function HeroMark() {
 export default function LandingPage() {
   const [form, setForm] = useState({ name: '', contact: '', message: '' })
   const [sent, setSent] = useState(false)
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState('')
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault()
+    setSubmitting(true)
+    setError('')
+    const { error } = await supabase.from('inquiries').insert({
+      name: form.name,
+      contact: form.contact,
+      message: form.message,
+    })
+    setSubmitting(false)
+    if (error) {
+      setError("Something went wrong — please try again, or reach out directly.")
+      return
+    }
     setSent(true)
   }
 
@@ -203,7 +218,12 @@ export default function LandingPage() {
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
               />
-              <Button type="submit">Send message</Button>
+              {error && (
+                <p className="text-sm text-[var(--color-danger)]">{error}</p>
+              )}
+              <Button type="submit" disabled={submitting}>
+                {submitting ? 'Sending…' : 'Send message'}
+              </Button>
             </form>
           )}
         </Card>

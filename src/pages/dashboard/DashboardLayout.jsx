@@ -6,6 +6,7 @@ const ownerOnlyPaths = ['/dashboard/clients', '/dashboard/payments', '/dashboard
 
 const navItems = [
   { to: '/dashboard', label: 'Overview', end: true, ownerOnly: false },
+  { to: '/dashboard/inquiries', label: 'Inquiries', ownerOnly: true },
   { to: '/dashboard/clients', label: 'Clients', ownerOnly: true },
   { to: '/dashboard/projects', label: 'Projects', ownerOnly: false },
   { to: '/dashboard/payments', label: 'Payments & Receipts', ownerOnly: true },
